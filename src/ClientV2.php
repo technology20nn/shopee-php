@@ -352,7 +352,8 @@ class ClientV2
                         'Accept-Encoding'     => 'gzip, deflate, br',
                         'Accept'              => 'application/json, text/javascript, */*; q=0.01',
                         'Content-disposition' => 'attachment; filename="' . $file_name . '"',
-                        'Content-length'      => strlen($chunk)-1,
+                        // No Content-Length: the multipart body is larger than $chunk. A wrong
+                        // value makes curl 8.x cut the body short and Shopee rejects the part.
                     ],
                     'multipart' => [
                         [
